@@ -1,0 +1,39 @@
+[tools]
+node = "24"
+gitleaks = "latest"
+
+[tasks.install]
+description = "Instala as dependências do projeto"
+run = "npm install"
+
+[tasks.dev]
+description = "Inicia o servidor local para visualizar o editor de fluxos"
+run = "node scripts/serve.mjs"
+
+[tasks."test:unit"]
+description = "Executa os testes unitários do parser XML"
+run = "npm run test:unit"
+
+[tasks."test:e2e"]
+description = "Executa o teste end-to-end com Playwright"
+run = "npm run test:e2e"
+
+[tasks.test]
+description = "Executa todos os testes (unitários e E2E)"
+depends = ["test:unit", "test:e2e"]
+
+[tasks.gitleaks]
+description = "Executa varredura de segredos com gitleaks"
+run = "gitleaks detect --source . --no-git --verbose"
+
+[tasks.screenshot]
+description = "Gera a captura de tela de exemplo em docs/screenshot.png"
+run = "node scripts/generate-media.mjs --screenshot"
+
+[tasks.gif]
+description = "Gera o GIF animado de demonstração em docs/demo.gif"
+run = "node scripts/generate-media.mjs --gif"
+
+[tasks.media]
+description = "Gera a captura de tela e o GIF de demonstração"
+depends = ["screenshot", "gif"]

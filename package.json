@@ -1,0 +1,33 @@
+{
+  "name": "pje-fluxo",
+  "version": "1.0.0",
+  "description": "Visualizador e editor interativo de fluxos jBPM XML do PJe (Processo Judicial Eletrônico)",
+  "main": "src/parser.js",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node --test tests/e2e/*.spec.mjs",
+    "screenshot": "node scripts/generate-media.mjs --screenshot",
+    "gif": "node scripts/generate-media.mjs --gif"
+  },
+  "keywords": [
+    "pje",
+    "jbpm",
+    "fluxo",
+    "xml",
+    "vis-network",
+    "monaco-editor",
+    "workflow"
+  ],
+  "author": "Rodrigo Vieira da Silva",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "monaco-editor": "^0.52.2",
+    "vis-network": "^9.1.9"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "^0.9.8",
+    "playwright-core": "^1.51.1"
+  }
+}

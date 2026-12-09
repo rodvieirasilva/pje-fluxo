@@ -1,0 +1,12 @@
+title = "pje-fluxo gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignorar dependências e artefatos gerados"
+paths = [
+  '''node_modules/''',
+  '''package-lock\.json''',
+  '''docs/.*\.(png|gif)''',
+]
